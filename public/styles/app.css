@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Prevent PurgeCSS from removing these classes */
+@layer utilities {
+  .bg-gray-100 {}
+  .text-3xl {}
+  .rounded-lg {}
+  .shadow-lg {}
+  .px-4 {}
+  .py-2 {}
+  .max-w-2xl {}
+  .text-blue-700 {}
+  .font-bold {}
+  .text-center {}
+  .grid {}
+  .gap-6 {}
+  .border {}
+  .hover\:bg-blue-700 {}
+  .bg-blue-600 {}
+  .text-white {}
+  .transition {}
+}

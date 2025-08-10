@@ -1,0 +1,22 @@
+# Symfony / PHP
+/vendor/
+/var/
+/.env.local
+.env.test.local
+.env.dev.local
+.env.*.local
+
+# Node / Tailwind
+/node_modules/
+/public/build/
+
+# Logs
+*.log
+
+# IDE / System
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+tailwindcss.exe

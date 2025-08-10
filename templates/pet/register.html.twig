@@ -1,0 +1,86 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register Your Pet{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="form-card">
+        <h2 class="form-title">Register Your Pet</h2>
+
+        {{ form_start(form) }}
+
+        <div class="mb-3">
+          {{ form_label(form.petName, 'Pet Name', {'label_attr': {'class': 'form-label'}}) }}
+          {{ form_widget(form.petName, {'attr': {'class': 'form-control'}}) }}
+          {{ form_errors(form.petName) }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Gender</label>
+          {# Render the Symfony hidden field but give it a known id so JS can find it #}
+          {{ form_widget(form.gender, {'attr': {'id': 'gender-hidden'}}) }}
+          {{ form_errors(form.gender) }}
+          <div class="d-flex gap-2 mt-2">
+            <button type="button" class="gender-btn" data-gender="Male">Male</button>
+            <button type="button" class="gender-btn" data-gender="Female">Female</button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          {{ form_label(form.petType, 'Pet Type', {'label_attr': {'class': 'form-label'}}) }}
+          {{ form_widget(form.petType, {'attr': {'class':'form-select','id':'petType'}}) }}
+          {{ form_errors(form.petType) }}
+        </div>
+
+        <div class="mb-3">
+          {{ form_label(form.breed, 'Breed', {'label_attr': {'class': 'form-label'}}) }}
+          {{ form_widget(form.breed, {'attr': {'list': 'breeds-list', 'class': 'form-control'}}) }}
+          {{ form_errors(form.breed) }}
+          <datalist id="breeds-list"></datalist>
+          <div id="danger-tooltip" class="small text-danger mt-1" style="display:none;">This breed is considered dangerous.</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Do you know the date of birth?</label>
+          <div>
+            <button type="button" id="dob-yes" class="btn btn-outline-primary btn-sm me-2">Yes</button>
+            <button type="button" id="dob-no" class="btn btn-outline-primary btn-sm">No</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3" id="dob-field">
+            {{ form_label(form.dob, 'Date of Birth', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.dob, {'attr': {'class':'form-control'}}) }}
+            {{ form_errors(form.dob) }}
+          </div>
+          <div class="col-md-6 mb-3" id="approx-field" style="display:none;">
+            {{ form_label(form.approxAge, 'Approximate Age (Years)', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.approxAge, {'attr': {'class':'form-control','placeholder':'e.g. 3'}}) }}
+            {{ form_errors(form.approxAge) }}
+          </div>
+        </div>
+
+        <div class="form-check mb-3">
+          {{ form_widget(form.isDangerous, {'attr': {'class':'form-check-input','id':'isDangerous'}}) }}
+          {{ form_label(form.isDangerous, 'Is Dangerous?', {'label_attr': {'class':'form-check-label'}}) }}
+          {{ form_errors(form.isDangerous) }}
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary px-5">Submit</button>
+        </div>
+
+        {{ form_end(form) }}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+  {{ parent() }}
+  <script src="{{ asset('js/pet-register.js') }}"></script>
+{% endblock %}

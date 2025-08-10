@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pet Summary{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card p-4">
+        <h3 class="mb-3">Pet summary</h3>
+
+        <dl class="row">
+          <dt class="col-sm-4">Name</dt><dd class="col-sm-8">{{ pet.petName }}</dd>
+          <dt class="col-sm-4">Type</dt><dd class="col-sm-8">{{ pet.petType }}</dd>
+          <dt class="col-sm-4">Breed</dt><dd class="col-sm-8">{{ pet.breed ?: '—' }}</dd>
+          <dt class="col-sm-4">Sex</dt><dd class="col-sm-8">{{ pet.gender }}</dd>
+          <dt class="col-sm-4">DOB</dt><dd class="col-sm-8">{{ pet.dob ? pet.dob|date('Y-m-d') : '—' }}</dd>
+          <dt class="col-sm-4">Age</dt><dd class="col-sm-8">{{ age is not empty ? age : '—' }}</dd>
+          <dt class="col-sm-4">Dangerous</dt>
+            <dd class="col-sm-8">
+              {% if pet.isDangerous() %}
+                <span class="badge bg-danger">Dangerous</span>
+              {% else %}
+                <span class="text-success">No</span>
+              {% endif %}
+            </dd>
+        </dl>
+
+        <div class="mt-4">
+          <a href="{{ path('app_pet_register') }}" class="btn btn-outline-primary">Add another</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
